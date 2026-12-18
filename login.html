@@ -1,0 +1,294 @@
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Bank Login</title>
+
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body {
+ font-family:'Segoe UI',Arial,sans-serif;
+ min-height:100vh;
+ background:
+ linear-gradient(120deg,rgba(23,15,65,.91),rgba(70,42,135,.78)),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+}
+
+.container {
+ width:900px;
+ max-width:100%;
+ min-height:490px;
+ display:flex;
+ overflow:hidden;
+ border-radius:22px;
+ background:rgba(255,255,255,.96);
+ box-shadow:0 25px 70px rgba(0,0,0,.4);
+}
+
+.left {
+ width:48%;
+ padding:38px;
+ background:
+ linear-gradient(145deg,rgba(39,25,91,.90),rgba(105,75,190,.76)),
+ url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85');
+ background-size:cover;
+ background-position:center;
+ color:white;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.brand {
+ font-size:24px;
+ font-weight:800;
+ color:#ffd477;
+ margin-bottom:35px;
+}
+
+.left h1 {
+ font-size:36px;
+ line-height:1.2;
+ margin-bottom:18px;
+}
+
+.left h1 span {
+ color:#ffd477;
+}
+
+.left p {
+ color:#eee8ff;
+ line-height:1.8;
+ font-size:15px;
+}
+
+.features {
+ display:flex;
+ gap:10px;
+ margin-top:28px;
+ flex-wrap:wrap;
+}
+
+.features span {
+ background:rgba(255,255,255,.15);
+ border:1px solid rgba(255,255,255,.3);
+ padding:9px 12px;
+ border-radius:20px;
+ font-size:12px;
+}
+
+.right {
+ flex:1;
+ padding:42px 38px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.logo {
+ color:#4b3194;
+ font-weight:800;
+ font-size:23px;
+ margin-bottom:25px;
+}
+
+.logo span {
+ color:#d99c2d;
+}
+
+h2 {
+ font-size:30px;
+ color:#24194e;
+ margin-bottom:8px;
+}
+
+.subtitle {
+ color:#858095;
+ font-size:14px;
+ margin-bottom:22px;
+}
+
+label {
+ display:block;
+ color:#39304f;
+ font-weight:600;
+ font-size:14px;
+ margin:15px 0 8px;
+}
+
+input {
+ width:100%;
+ padding:14px;
+ border:1px solid #ded8ee;
+ background:#faf9ff;
+ border-radius:9px;
+ outline:none;
+ font-size:14px;
+}
+
+input:focus {
+ border-color:#7655cf;
+ box-shadow:0 0 0 3px #7655cf20;
+}
+
+.forgot {
+ display:block;
+ text-align:right;
+ margin:13px 0 20px;
+ color:#6746b5;
+ text-decoration:none;
+ font-size:13px;
+}
+
+button {
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(110deg,#7655cf,#392477);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 8px 20px #6746c83b;
+}
+
+button:hover {
+ background:linear-gradient(110deg,#d49b38,#7655cf);
+}
+
+.register {
+ text-align:center;
+ margin-top:23px;
+ color:#777;
+ font-size:14px;
+}
+
+.register a {
+ color:#6746c8;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+#message {
+ color:#6746c8;
+ font-size:13px;
+ text-align:center;
+ margin-top:12px;
+}
+
+@media(max-width:650px) {
+ .container {
+  flex-direction:column;
+ }
+ .left {
+  width:100%;
+  padding:28px;
+ }
+ .left h1 {
+  font-size:29px;
+ }
+ .right {
+  padding:30px 25px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="left">
+
+  <div class="brand">✦ BHARAT BANK</div>
+
+  <h1>Banking for a<br><span>Digital India.</span></h1>
+
+  <p>
+   Experience a smarter way of banking.
+   Manage your money, make transactions
+   and enjoy secure digital banking
+   with Bharat Bank.
+  </p>
+
+  <div class="features">
+   <span>✦ Secure Banking</span>
+   <span>✦ Easy Payments</span>
+   <span>✦ Digital Future</span>
+  </div>
+
+ </div>
+
+ <div class="right">
+
+  <div class="logo">BHARAT <span>BANK.</span></div>
+
+  <h2>Welcome Back!</h2>
+  <p class="subtitle">Login to access your banking account.</p>
+
+  <form id="loginForm">
+
+   <label>Email Address</label>
+   <input type="email" id="email"
+   placeholder="Enter your email" required>
+
+   <label>Password</label>
+   <input type="password" id="password"
+   placeholder="Enter your password" required>
+
+   <a href="forgot.html" class="forgot">
+    Forgot Password?
+   </a>
+
+   <button type="submit">Login Now →</button>
+
+  </form>
+
+  <div id="message"></div>
+
+  <div class="register">
+   Don't have an account?
+   <a href="register.html">Create Account</a>
+  </div>
+
+ </div>
+
+</div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit",function(e){
+ e.preventDefault();
+
+ let email=document.getElementById("email").value.trim();
+ let password=document.getElementById("password").value;
+
+ let savedEmail=localStorage.getItem("bharatEmail");
+ let savedPassword=localStorage.getItem("bharatPassword");
+
+ if(savedEmail && email===savedEmail && password===savedPassword){
+  alert("Login Successful! Welcome to Bharat Bank.");
+  window.location.href="dashboard.html";
+ } else {
+  document.getElementById("message").innerText=
+  "Invalid email or password. Please register first.";
+ }
+});
+</script>
+
+</body>
+</html>

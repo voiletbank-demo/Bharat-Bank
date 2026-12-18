@@ -1,0 +1,270 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Bank - Registration</title>
+
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+body {
+ font-family:'Segoe UI',Arial,sans-serif;
+ min-height:100vh;
+ padding:20px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ background:
+ linear-gradient(120deg,rgba(23,15,65,.9),rgba(92,58,158,.8)),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1500&q=85');
+ background-size:cover;
+ background-position:center;
+}
+
+.container {
+ width:900px;
+ max-width:100%;
+ display:flex;
+ background:white;
+ border-radius:22px;
+ overflow:hidden;
+ box-shadow:0 20px 60px #0005;
+}
+
+.left {
+ width:40%;
+ padding:35px;
+ color:white;
+ background:
+ linear-gradient(140deg,#24164fdd,#7754cddd),
+ url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=85');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+}
+
+.left h1 {
+ font-size:34px;
+ margin-bottom:18px;
+}
+
+.left h1 span {
+ color:#ffd477;
+}
+
+.left p {
+ line-height:1.8;
+ color:#eee8ff;
+ font-size:15px;
+}
+
+.left .symbol {
+ font-size:42px;
+ margin-bottom:25px;
+}
+
+.right {
+ flex:1;
+ padding:32px 40px;
+}
+
+.logo {
+ color:#4b3194;
+ font-size:23px;
+ font-weight:800;
+ margin-bottom:18px;
+}
+
+.logo span {
+ color:#d99c2d;
+}
+
+h2 {
+ color:#24194e;
+ font-size:27px;
+ margin-bottom:6px;
+}
+
+.subtitle {
+ color:#888;
+ font-size:13px;
+ margin-bottom:16px;
+}
+
+label {
+ display:block;
+ font-size:13px;
+ font-weight:600;
+ color:#39304f;
+ margin:12px 0 6px;
+}
+
+input {
+ width:100%;
+ padding:12px;
+ border:1px solid #ded8ee;
+ border-radius:8px;
+ outline:none;
+ background:#faf9ff;
+ font-size:14px;
+}
+
+input:focus {
+ border-color:#7655cf;
+}
+
+button {
+ width:100%;
+ padding:14px;
+ margin-top:20px;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(110deg,#7655cf,#392477);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover {
+ background:linear-gradient(110deg,#d49b38,#7655cf);
+}
+
+.login {
+ text-align:center;
+ margin-top:17px;
+ font-size:13px;
+ color:#777;
+}
+
+.login a {
+ color:#6746c8;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+#message {
+ font-size:13px;
+ margin-top:12px;
+ text-align:center;
+ color:#6746c8;
+}
+
+@media(max-width:650px) {
+ .container {
+  flex-direction:column;
+ }
+ .left {
+  width:100%;
+  padding:25px;
+ }
+ .left h1 {
+  font-size:27px;
+ }
+ .right {
+  padding:25px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+ <div class="left">
+  <div class="symbol">✦</div>
+  <h1>Join <span>Bharat Bank</span></h1>
+  <p>
+   Open your account today and experience
+   secure, simple and smarter digital banking.
+   Your journey towards a better financial
+   future starts here!
+  </p>
+ </div>
+
+ <div class="right">
+
+  <div class="logo">BHARAT <span>BANK.</span></div>
+
+  <h2>Create Account</h2>
+  <p class="subtitle">Fill in your details to get started.</p>
+
+  <form id="registerForm">
+
+   <label>Full Name</label>
+   <input type="text" id="name"
+   placeholder="Enter your full name" required>
+
+   <label>Email Address</label>
+   <input type="email" id="email"
+   placeholder="Enter your email" required>
+
+   <label>Mobile Number</label>
+   <input type="tel" id="mobile"
+   placeholder="Enter 10 digit mobile number"
+   pattern="[0-9]{10}" required>
+
+   <label>Create Password</label>
+   <input type="password" id="password"
+   placeholder="Create password" minlength="6" required>
+
+   <label>Confirm Password</label>
+   <input type="password" id="confirm"
+   placeholder="Confirm password" minlength="6" required>
+
+   <button type="submit">Register Now →</button>
+
+  </form>
+
+  <div id="message"></div>
+
+  <div class="login">
+   Already have an account?
+   <a href="login.html">Login Here</a>
+  </div>
+
+ </div>
+</div>
+
+<script>
+document.getElementById("registerForm")
+.addEventListener("submit",function(e){
+
+ e.preventDefault();
+
+ let name=document.getElementById("name").value.trim();
+ let email=document.getElementById("email").value.trim();
+ let mobile=document.getElementById("mobile").value;
+ let password=document.getElementById("password").value;
+ let confirm=document.getElementById("confirm").value;
+
+ if(password !== confirm) {
+  document.getElementById("message").innerText=
+  "Passwords do not match!";
+  return;
+ }
+
+ localStorage.setItem("bharatName",name);
+ localStorage.setItem("bharatEmail",email);
+ localStorage.setItem("bharatMobile",mobile);
+ localStorage.setItem("bharatPassword",password);
+
+ alert("Registration Successful! Welcome to Bharat Bank.");
+
+ window.location.href="login.html";
+
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,243 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Bank</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f2ff;
+  color: #17163c;
+  min-height: 100vh;
+}
+
+header {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  box-shadow: 0 3px 18px rgba(30,20,70,0.07);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #4930a5;
+}
+
+.logo span {
+  color: #e7a93c;
+}
+
+.nav {
+  color: #55516d;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.hero {
+  min-height: calc(100vh - 75px);
+  padding: 45px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 35px;
+  background:
+    radial-gradient(circle at 85% 20%, #e2d8ff 0, transparent 32%),
+    linear-gradient(120deg, #f8f6ff, #eeebff);
+}
+
+.content {
+  flex: 1;
+  max-width: 520px;
+}
+
+.tag {
+  display: inline-block;
+  background: #e7e0ff;
+  color: #583bb2;
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+h1 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.12;
+  color: #21164e;
+  margin-bottom: 20px;
+}
+
+h1 span {
+  color: #6746c8;
+}
+
+.content p {
+  color: #69647d;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.btn {
+  display: inline-block;
+  background: linear-gradient(120deg, #6746c8, #35217e);
+  color: white;
+  text-decoration: none;
+  padding: 16px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 9px 22px #6746c84a;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px #6746c866;
+}
+
+.visual {
+  flex: 1;
+  max-width: 530px;
+  position: relative;
+}
+
+.visual img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 18px 40px #31236b30;
+}
+
+.card {
+  position: absolute;
+  bottom: -28px;
+  left: -25px;
+  width: 245px;
+  padding: 20px;
+  border-radius: 17px;
+  background: linear-gradient(130deg, #33216f, #7655ce);
+  color: white;
+  box-shadow: 0 12px 30px #24134b55;
+}
+
+.card small {
+  color: #ded4ff;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  margin-top: 22px;
+  font-size: 20px;
+}
+
+.card .chip {
+  font-size: 25px;
+  margin-top: 12px;
+}
+
+footer {
+  background: #21164e;
+  color: #d7d0f0;
+  text-align: center;
+  padding: 15px;
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 55px 7% 65px;
+  }
+
+  .content {
+    max-width: 100%;
+  }
+
+  .visual {
+    width: 100%;
+    margin: 15px 0 20px;
+  }
+
+  .visual img {
+    height: 260px;
+  }
+
+  .card {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -35px;
+  }
+
+  .nav {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">BHARAT<span> BANK.</span></div>
+  <div class="nav">SECURE BANKING • DIGITAL INDIA</div>
+</header>
+
+<section class="hero">
+
+  <div class="content">
+    <div class="tag">✦ TRUSTED • SECURE • DIGITAL</div>
+
+    <h1>Welcome to<br><span>Bharat Bank</span></h1>
+
+    <p>
+      Banking for a Digital India.
+      Experience smarter, faster and safer banking
+      with Bharat Bank. Your money, our priority.
+    </p>
+
+    <a href="login.html" class="btn">
+      Get Started Here &nbsp; →
+    </a>
+  </div>
+
+  <div class="visual">
+    <img
+      src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1000&q=85"
+      alt="Digital banking and card payment"
+    >
+
+    <div class="card">
+      <small>BHARAT BANK</small>
+      <div class="chip">▦</div>
+      <h3>Smart Banking Card</h3>
+      <small>YOUR MONEY. OUR PRIORITY.</small>
+    </div>
+  </div>
+
+</section>
+
+<footer>
+  © 2026 Bharat Bank | Banking for a Digital India
+</footer>
+
+</body>
+</html>

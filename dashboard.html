@@ -1,0 +1,536 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bharat Bank Dashboard</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;color:#241b3d;
+ background:linear-gradient(rgba(245,241,255,.85),rgba(245,241,255,.90)),
+ url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab");
+ background-size:cover;background-position:center;background-attachment:fixed;
+}
+header{
+ background:linear-gradient(120deg,#24104d,#7043b5);
+ color:white;padding:18px 5%;display:flex;
+ justify-content:space-between;align-items:center;
+}
+.container{padding:20px}
+.hero{
+ background:linear-gradient(90deg,rgba(35,12,76,.9),rgba(91,48,165,.6)),
+ url("https://images.unsplash.com/photo-1556742049-0cfed4f6a45d");
+ background-size:cover;background-position:center;
+ color:white;padding:30px;border-radius:20px;margin-bottom:20px;
+}
+.top-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.balance{
+ background:linear-gradient(120deg,#171b48,#5630a5);
+ color:white;padding:20px 12px;border-radius:20px;
+}
+.profile-shortcut{
+ background:linear-gradient(135deg,#fff,#eee7ff);
+ padding:15px 8px;border-radius:20px;text-align:center;
+ box-shadow:0 5px 20px #6b4ca522;cursor:pointer;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.service{
+ background:rgba(255,255,255,.94);padding:20px 8px;
+ border-radius:18px;text-align:center;
+ box-shadow:0 5px 20px #6b4ca522;cursor:pointer;
+ border:1px solid white;
+}
+.service:hover,.profile-shortcut:hover{transform:translateY(-3px)}
+.emoji{font-size:30px}
+.screen{
+ background:rgba(255,255,255,.97);padding:25px;
+ border-radius:20px;box-shadow:0 8px 28px #5630a533;
+ max-width:600px;margin:25px auto;
+}
+.hidden{display:none!important}
+input{
+ width:100%;padding:14px;margin:10px 0;
+ border:1px solid #ccc;border-radius:9px;font-size:16px;
+}
+button{
+ border:0;border-radius:10px;padding:12px 18px;
+ cursor:pointer;font-weight:bold;
+}
+.primary{background:#5630a5;color:white;width:100%;margin-top:12px}
+.back{background:#eee7ff;color:#48218a;margin-bottom:20px}
+.logout{background:#f5c75e;color:#241b3d}
+.passbook{width:100%;border-collapse:collapse;font-size:13px}
+.passbook th,.passbook td{border-bottom:1px solid #ddd;padding:10px 5px;text-align:left}
+.passbook th{background:#eee7ff}
+.profile-card{background:linear-gradient(135deg,#eee7ff,#fff);padding:20px;border-radius:18px;margin-top:15px}
+.profile-item{padding:12px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}
+.profile-action{
+ background:white;padding:18px;border-radius:15px;
+ margin-top:15px;box-shadow:0 4px 15px #5630a522;
+ cursor:pointer;border:1px solid #eee7ff;
+}
+@media(max-width:600px){
+ .services{grid-template-columns:repeat(2,1fr)}
+ .container{padding:14px}
+ .screen{padding:18px}
+ .balance{padding:17px 10px}
+ .balance h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h2>💜 Bharat Bank</h2>
+ <button class="logout" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+
+ <div class="hero">
+  <h1>Welcome to Bharat Bank!</h1>
+  <p>Banking for a Digital India</p>
+  <p>Your Money, Our Priority.</p>
+ </div>
+
+ <div class="top-cards">
+  <div class="balance">
+   <p>Total Account Balance</p>
+   <h2 id="balance">₹ 0.00</h2>
+   <button onclick="toggleBalance()" id="eye">👁 Hide Balance</button>
+  </div>
+
+  <div class="profile-shortcut" onclick="openProfile()">
+   <div style="font-size:45px">👤</div>
+   <h3>My Profile</h3>
+   <p>View Your Details</p>
+  </div>
+ </div>
+
+ <h2>Quick Services</h2>
+
+ <div class="services">
+  <div class="service" onclick="showScreen('deposit')">
+   <div class="emoji">💰</div><p>Deposit Money</p>
+  </div>
+  <div class="service" onclick="showScreen('transfer')">
+   <div class="emoji">💸</div><p>Transfer Money</p>
+  </div>
+  <div class="service" onclick="showScreen('bills')">
+   <div class="emoji">🧾</div><p>Pay Bills</p>
+  </div>
+  <div class="service" onclick="showScreen('recharge')">
+   <div class="emoji">📱</div><p>Mobile Recharge</p>
+  </div>
+ </div>
+
+ <div class="service" style="margin-top:18px"
+ onclick="showScreen('passbook')">
+  <div class="emoji">📖</div><p>View Passbook</p>
+ </div>
+</div>
+
+<!-- DEPOSIT -->
+<div id="deposit" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+ <h2>💰 Deposit Money</h2>
+ <p>Add money to your account</p>
+ <input type="number" id="depositAmount" placeholder="Enter Amount">
+ <button class="primary" onclick="depositMoney()">Deposit Now</button>
+</div>
+
+<!-- TRANSFER -->
+<div id="transfer" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+ <h2>💸 Transfer Money</h2>
+ <p>Send money to another account</p>
+ <input type="text" id="receiver" placeholder="Account Holder / Account Number">
+ <input type="number" id="transferAmount" placeholder="Enter Amount">
+ <input type="password" id="transferPin" placeholder="Enter Demo PIN">
+ <button class="primary" onclick="transferMoney()">Transfer Now</button>
+</div>
+
+<!-- BILLS -->
+<div id="bills" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+ <h2>🧾 Pay Bills</h2>
+ <p>Pay your electricity or water bills</p>
+ <input type="text" id="billName" placeholder="Bill Type">
+ <input type="number" id="billAmount" placeholder="Enter Bill Amount">
+ <button class="primary" onclick="payBill()">Pay Now</button>
+</div>
+
+<!-- RECHARGE -->
+<div id="recharge" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+ <h2>📱 Mobile Recharge</h2>
+ <input type="tel" id="mobile" placeholder="Enter Mobile Number" maxlength="10">
+ <input type="number" id="rechargeAmount" placeholder="Enter Recharge Amount">
+ <button class="primary" onclick="rechargeMobile()">Recharge Now</button>
+</div>
+
+<!-- PASSBOOK -->
+<div id="passbook" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+ <h2>📖 Account Passbook</h2>
+
+ <div class="services" style="margin:20px 0">
+  <div class="service">
+   <div class="emoji">💰</div><p>Total Credit</p>
+   <h3 id="totalCredit" style="color:green">₹ 0.00</h3>
+  </div>
+  <div class="service">
+   <div class="emoji">💸</div><p>Total Debit</p>
+   <h3 id="totalDebit" style="color:red">₹ 0.00</h3>
+  </div>
+  <div class="service" style="grid-column:span 2">
+   <div class="emoji">🏦</div><p>Current Balance</p>
+   <h3 id="currentBalance">₹ 0.00</h3>
+  </div>
+ </div>
+
+ <div style="overflow-x:auto">
+  <table class="passbook">
+   <thead><tr>
+    <th>Date</th><th>Details</th><th>Credit</th><th>Debit</th>
+   </tr></thead>
+   <tbody id="history"></tbody>
+  </table>
+ </div>
+</div>
+
+<!-- MY PROFILE -->
+<div id="profile" class="screen hidden">
+ <button class="back" onclick="showScreen('dashboard')">← Back to Dashboard</button>
+
+ <div style="text-align:center">
+  <div style="font-size:65px">👤</div>
+  <h2>My Profile</h2>
+  <p>Your Personal Account Details</p>
+ </div>
+
+ <div class="profile-card">
+  <div class="profile-item">
+   <b>👤 Full Name</b>
+   <p id="userName">Not Available</p>
+  </div>
+  <div class="profile-item">
+   <b>📧 Email Address</b>
+   <p id="userEmail">Not Available</p>
+  </div>
+  <div class="profile-item">
+   <b>📱 Mobile Number</b>
+   <p id="userMobile">Not Available</p>
+  </div>
+  <div class="profile-item">
+   <b>🏦 Account Type</b>
+   <p>Savings Account (Demo)</p>
+  </div>
+  <div class="profile-item">
+   <b>🟢 Account Status</b>
+   <p style="color:green">● Active</p>
+  </div>
+ </div>
+
+ <!-- EDIT PROFILE OPTION -->
+ <div class="profile-action" onclick="showScreen('editProfile');loadEditProfile()">
+  <h3>✏️ Edit Profile</h3>
+  <p>Update your name, email and mobile number</p>
+ </div>
+
+ <!-- CHANGE PASSWORD OPTION -->
+ <div class="profile-action" onclick="showScreen('changePassword')">
+  <h3>🔐 Change Password</h3>
+  <p>Update your account password securely</p>
+ </div>
+</div>
+
+<!-- EDIT PROFILE SCREEN -->
+<div id="editProfile" class="screen hidden">
+ <button class="back" onclick="showScreen('profile');showProfile()">← Back to Profile</button>
+
+ <h2>✏️ Edit Profile</h2>
+ <p>Update your personal details</p>
+
+ <input type="text" id="editName" placeholder="Enter Full Name">
+ <input type="email" id="editEmail" placeholder="Enter Email Address">
+ <input type="tel" id="editMobile" placeholder="Enter Mobile Number" maxlength="10">
+
+ <button class="primary" onclick="saveProfile()">Save Changes</button>
+</div>
+
+<!-- CHANGE PASSWORD SCREEN -->
+<div id="changePassword" class="screen hidden">
+ <button class="back" onclick="showScreen('profile')">← Back to Profile</button>
+
+ <h2>🔐 Change Password</h2>
+ <p>Enter your old password and create a new password</p>
+
+ <input type="password" id="oldPassword" placeholder="Enter Old Password">
+ <input type="password" id="newPassword" placeholder="Enter New Password">
+ <input type="password" id="confirmPassword" placeholder="Confirm New Password">
+
+ <button class="primary" onclick="changePassword()">Update Password</button>
+</div>
+
+</div>
+
+<script>
+let balance = Number(localStorage.getItem("bharatBalance")) || 0;
+let history = JSON.parse(localStorage.getItem("bharatHistory")) || [];
+let balanceVisible = true;
+
+function saveData(){
+ localStorage.setItem("bharatBalance",balance);
+ localStorage.setItem("bharatHistory",JSON.stringify(history));
+}
+
+function updateBalance(){
+ document.getElementById("balance").innerText =
+ balanceVisible ? "₹ " + balance.toFixed(2) : "₹ ••••••";
+}
+
+function toggleBalance(){
+ balanceVisible = !balanceVisible;
+ updateBalance();
+ document.getElementById("eye").innerText =
+ balanceVisible ? "👁 Hide Balance" : "👁 Show Balance";
+}
+
+function showScreen(name){
+ document.querySelectorAll("#dashboard,.screen").forEach(el=>{
+  el.classList.add("hidden");
+ });
+ document.getElementById(name).classList.remove("hidden");
+ if(name==="passbook") showHistory();
+ window.scrollTo(0,0);
+}
+
+function addHistory(description,credit,debit){
+ let now=new Date();
+ history.unshift({
+  date:now.toLocaleDateString(),
+  time:now.toLocaleTimeString(),
+  description:description,
+  credit:credit,
+  debit:debit
+ });
+ saveData();
+}
+
+function depositMoney(){
+ let amount=Number(document.getElementById("depositAmount").value);
+ if(amount<=0 || !Number.isFinite(amount)){
+  alert("Please enter a valid amount");return;
+ }
+ balance+=amount;
+ addHistory("Money Deposit",amount,0);
+ updateBalance();
+ document.getElementById("depositAmount").value="";
+ alert("Money Deposited Successfully!");
+ showScreen("dashboard");
+}
+
+function transferMoney(){
+ let receiver=document.getElementById("receiver").value.trim();
+ let amount=Number(document.getElementById("transferAmount").value);
+ let pin=document.getElementById("transferPin").value;
+
+ if(!receiver || !pin || amount<=0 || !Number.isFinite(amount)){
+  alert("Please fill all details correctly");return;
+ }
+ if(amount>balance){
+  alert("Insufficient Balance!");return;
+ }
+ balance-=amount;
+ addHistory("Transfer to "+receiver,0,amount);
+ updateBalance();
+ document.getElementById("receiver").value="";
+ document.getElementById("transferAmount").value="";
+ document.getElementById("transferPin").value="";
+ alert("Money Transferred Successfully!");
+ showScreen("dashboard");
+}
+
+function payBill(){
+ let name=document.getElementById("billName").value.trim();
+ let amount=Number(document.getElementById("billAmount").value);
+ if(!name || amount<=0 || !Number.isFinite(amount)){
+  alert("Please enter valid bill details");return;
+ }
+ if(amount>balance){
+  alert("Insufficient Balance!");return;
+ }
+ balance-=amount;
+ addHistory(name+" Bill Payment",0,amount);
+ updateBalance();
+ document.getElementById("billName").value="";
+ document.getElementById("billAmount").value="";
+ alert("Bill Paid Successfully!");
+ showScreen("dashboard");
+}
+
+function rechargeMobile(){
+ let mobile=document.getElementById("mobile").value.trim();
+ let amount=Number(document.getElementById("rechargeAmount").value);
+ if(!/^[0-9]{10}$/.test(mobile) || amount<=0 || !Number.isFinite(amount)){
+  alert("Enter valid mobile number and amount");return;
+ }
+ if(amount>balance){
+  alert("Insufficient Balance!");return;
+ }
+ balance-=amount;
+ addHistory("Mobile Recharge - "+mobile,0,amount);
+ updateBalance();
+ document.getElementById("mobile").value="";
+ document.getElementById("rechargeAmount").value="";
+ alert("Recharge Successful!");
+ showScreen("dashboard");
+}
+
+function showHistory(){
+ let table=document.getElementById("history");
+ table.innerHTML="";
+ let totalCredit=0,totalDebit=0;
+
+ history.forEach(item=>{
+  totalCredit+=Number(item.credit)||0;
+  totalDebit+=Number(item.debit)||0;
+ });
+
+ document.getElementById("totalCredit").innerText="₹ "+totalCredit.toFixed(2);
+ document.getElementById("totalDebit").innerText="₹ "+totalDebit.toFixed(2);
+ document.getElementById("currentBalance").innerText="₹ "+balance.toFixed(2);
+
+ if(history.length===0){
+  table.innerHTML="<tr><td colspan='4'>No transactions yet</td></tr>";
+  return;
+ }
+
+ history.forEach(item=>{
+  table.innerHTML+=`
+   <tr>
+    <td>${item.date}<br>${item.time||""}</td>
+    <td>${item.description}</td>
+    <td style="color:green">₹ ${Number(item.credit).toFixed(2)}</td>
+    <td style="color:red">₹ ${Number(item.debit).toFixed(2)}</td>
+   </tr>`;
+ });
+}
+
+/* PROFILE */
+function openProfile(){
+ showScreen("profile");
+ showProfile();
+}
+
+function showProfile(){
+ document.getElementById("userName").innerText=
+ localStorage.getItem("bharatName")||"Not Available";
+
+ document.getElementById("userEmail").innerText=
+ localStorage.getItem("bharatEmail")||"Not Available";
+
+ document.getElementById("userMobile").innerText=
+ localStorage.getItem("bharatMobile")||"Not Available";
+}
+
+/* EDIT PROFILE */
+function loadEditProfile(){
+ document.getElementById("editName").value=
+ localStorage.getItem("bharatName")||"";
+
+ document.getElementById("editEmail").value=
+ localStorage.getItem("bharatEmail")||"";
+
+ document.getElementById("editMobile").value=
+ localStorage.getItem("bharatMobile")||"";
+}
+
+function saveProfile(){
+ let name=document.getElementById("editName").value.trim();
+ let email=document.getElementById("editEmail").value.trim();
+ let mobile=document.getElementById("editMobile").value.trim();
+
+ if(!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+ !/^[0-9]{10}$/.test(mobile)){
+  alert("Please enter valid name, email and 10-digit mobile number");
+  return;
+ }
+
+ localStorage.setItem("bharatName",name);
+ localStorage.setItem("bharatEmail",email);
+ localStorage.setItem("bharatMobile",mobile);
+
+ alert("Profile Updated Successfully!");
+ showScreen("profile");
+ showProfile();
+}
+
+/* CHANGE PASSWORD */
+function changePassword(){
+ let oldPass=document.getElementById("oldPassword").value;
+ let newPass=document.getElementById("newPassword").value;
+ let confirmPass=document.getElementById("confirmPassword").value;
+
+ let savedPass=localStorage.getItem("bharatPassword");
+
+ if(!oldPass || !newPass || !confirmPass){
+  alert("Please fill all password fields");return;
+ }
+
+ if(!savedPass){
+  alert("Saved password not found. Please login again.");
+  return;
+ }
+
+ if(oldPass!==savedPass){
+  alert("Old password is incorrect!");
+  return;
+ }
+
+ if(newPass.length<6){
+  alert("New password must be at least 6 characters");
+  return;
+ }
+
+ if(newPass!==confirmPass){
+  alert("New password and confirm password do not match!");
+  return;
+ }
+
+ if(newPass===oldPass){
+  alert("New password must be different from old password!");
+  return;
+ }
+
+ localStorage.setItem("bharatPassword",newPass);
+
+ document.getElementById("oldPassword").value="";
+ document.getElementById("newPassword").value="";
+ document.getElementById("confirmPassword").value="";
+
+ alert("Password Changed Successfully!");
+ showScreen("profile");
+}
+
+function logout(){
+ if(confirm("Are you sure you want to logout?")){
+  window.location.href="login.html";
+ }
+}
+
+updateBalance();
+</script>
+
+</body>
+</html>
